@@ -64,6 +64,17 @@ At the Youden threshold of **0.301**, the model identified 78.7% of churners wit
 
 Under those assumptions, the highest simulated profit was **$27.07 per customer at a threshold of 0.19**. This assumes every targeted churner can be retained. Estimating the actual effect of an offer requires intervention data.
 
+![Simulated profit peaks at $27.07 per customer near a decision threshold of 0.19 and falls toward zero at 1.0](docs/profit-curve.png)
+
+*At low thresholds, more customers receive an offer. At high thresholds, the model misses more churners. The orange point marks the best trade-off for this simulation.*
+
+The pipeline saves this figure as `outputs/fig_12_profit.png`. To explore a different offer cost with the same model selection, change `COST_OF_RETENTION_OFFER` or `VALUE_OF_RETAINED_CUSTOMER` in [config.py](retentionlab/config.py) and run the following commands after the initial pipeline.
+
+```sh
+python -m retentionlab evaluate --seed 42
+python -m retentionlab report --seed 42
+```
+
 ## Find the outputs
 
 | Path | What to inspect |
